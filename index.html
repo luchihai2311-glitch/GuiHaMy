@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi cậu Hà My</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS: Giao diện và Hiệu ứng */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            font-family: 'Quicksand', sans-serif; 
+            overflow: hidden;
+
+            /* NỀN: Dải màu hình tròn, màu hồng ở tâm và tỏa ra màu xanh */
+            background: radial-gradient(circle, #d87093 0%, #1976D2 25%, #0d47a1 65%);
+            background-size: 200% 200%;
+            background-position: 0% 0%; 
+            transition: background-position 2.5s ease-in-out; 
+        }
+
+        /* Định dạng cho Nút nhấn */
+        #start-container {
+            text-align: center;
+            transition: opacity 1s ease; 
+        }
+        
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.15); 
+            color: white;
+            border: 2px solid white;
+            border-radius: 50px; 
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2); 
+            animation: pulseBtn 2s infinite;
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        button:hover {
+            background-color: white;
+            color: #1976D2; 
+            transform: translateY(-3px);
+            animation: none; 
+        }
+
+        /* Định dạng cho khu vực Trình chiếu */
+        #slideshow-container {
+            display: none; 
+            opacity: 0; 
+            transition: opacity 1s ease-in-out; 
+            position: relative;
+            width: 90%;
+            height: 400px; 
+        }
+
+        .slide {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            text-align: center;
+            font-size: 35px; 
+            font-weight: 700;
+            line-height: 1.5;
+            opacity: 0; 
+            transition: opacity 0.5s ease-in-out; 
+            pointer-events: none;
+            text-shadow: 0px 0px 10px rgba(255, 255, 255, 0.8), 0px 4px 5px rgba(0,0,0,0.3);
+        }
+
+        .slide.active {
+            opacity: 1; 
+        }
+        
+        /* ĐỊNH DẠNG MỚI ĐỂ XẾP 2 ẢNH NGANG NHAU */
+        .image-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px; /* Khoảng cách giữa 2 bức ảnh */
+            margin-bottom: 15px;
+            width: 100%;
+        }
+
+        .slide img {
+            max-width: 45%; /* Thu nhỏ lại một chút để vừa 2 ảnh trên màn hình điện thoại */
+            max-height: 250px; 
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4); 
+            object-fit: cover; /* Cắt cúp cho ảnh vuông vắn không bị méo */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-container">
+        <button id="start-btn">
+            <span style="font-size: 32px; font-weight: bold;">Gửi Hà My</span><br>
+            <span style="font-size: 14px; font-weight: normal; opacity: 0.8;">(nhấn vào đây nha)</span>
+        </button>
+    </div>
+
+    <div id="slideshow-container">
+        <div class="slide active">Tớ chúc cậu</div>
+        <div class="slide">Mau chóng khỏe mạnh</div>
+        <div class="slide">Và luôn vui vẻ nhé!!!</div>
+        <div class="slide">Cậu hãy nhớ:</div>
+        <div class="slide">Giữ gìn sức khỏe</div>
+        <div class="slide">Uống thuốc đầy đủ</div>
+        <div class="slide">Và luôn cười thật tươi nheee!!</div>
+        
+        <!-- ĐÃ CHỈNH SỬA PHẦN NÀY ĐỂ THÊM ẢNH SỐ 2 -->
+        <div class="slide">
+            <div class="image-wrapper">
+                <!-- Hình bên trái (Hình chú chó hiện tại của bạn) -->
+                <img src="image/1786697421433_2063852498329119163_7844344274539880899_a99a5abe779f824e9e14e0d9df891ed6.jpg" alt="có ảnh dễ thương">
+                
+                <!-- Hình bên phải (Bạn thay đường link ảnh thứ 2 vào đây nhé) -->
+                <img src="image/IMG_20260726_194253_728.jpg" alt="Đợi 1 tí nhé">
+            </div>
+            
+            <span style="font-size: 24px;">Mau khỏe r làm nhiều việc mình thích nhe! ❤️</span>
+        </div>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('start-btn');
+        const startContainer = document.getElementById('start-container');
+        const slideshowContainer = document.getElementById('slideshow-container');
+        const slides = document.querySelectorAll('.slide');
+        
+        let currentSlideIndex = 0;
+        const slideDuration = 2500; 
+
+        // DANH SÁCH 4 GÓC: Dưới Trái, Trên Trái, Trên Phải, Dưới Phải
+        const bgPositions = ['100% 0%', '100% 100%', '0% 100%', '0% 0%'];
+        let bgIndex = 0; 
+
+        startBtn.addEventListener('click', () => {
+            startContainer.style.opacity = '0';
+            
+            setTimeout(() => {
+                startContainer.style.display = 'none';
+                slideshowContainer.style.display = 'block';
+
+                setTimeout(() => {
+                    slideshowContainer.style.opacity = '1';
+                }, 50); 
+
+                const slideInterval = setInterval(() => {
+                    slides[currentSlideIndex].classList.remove('active');
+                    currentSlideIndex++;
+
+                    document.body.style.backgroundPosition = bgPositions[bgIndex];
+                    bgIndex = (bgIndex + 1) % bgPositions.length; 
+
+                    if (currentSlideIndex < slides.length) {
+                        slides[currentSlideIndex].classList.add('active');
+                    } else {
+                        clearInterval(slideInterval);
+                        slides[slides.length - 1].classList.add('active');
+                    }
+                }, slideDuration);
+
+            }, 500); 
+        });
+    </script>
+
+</body>
+</html>
