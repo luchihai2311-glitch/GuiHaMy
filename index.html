@@ -8,7 +8,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 
     <style>
-        /* CSS: Giao diện và Hiệu ứng */
         body {
             margin: 0;
             padding: 0;
@@ -19,169 +18,336 @@
             color: #ffffff;
             font-family: 'Quicksand', sans-serif; 
             overflow: hidden;
-
-            /* NỀN: Dải màu hình tròn, màu hồng ở tâm và tỏa ra màu xanh */
-            background: radial-gradient(circle, #d87093 0%, #1976D2 25%, #0d47a1 65%);
+            
+            /* NỀN: Màu hồng ánh tím (mận chín) cực kỳ trầm, kết hợp với xanh biển sâu */
+            background: radial-gradient(circle, #6c3549 0%, #1565c0 40%, #0a357a 80%);
             background-size: 200% 200%;
             background-position: 0% 0%; 
             transition: background-position 2.5s ease-in-out; 
         }
 
-        /* Định dạng cho Nút nhấn */
+        /* ------------------------------------------- */
+        /* GIAO DIỆN THẺ MỞ ĐẦU */
+        /* ------------------------------------------- */
         #start-container {
+            background-color: #1a2744; 
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             text-align: center;
-            transition: opacity 1s ease; 
+            max-width: 320px; 
+            width: 90%;
+            transition: opacity 0.8s ease, transform 0.8s ease; 
+            z-index: 10;
         }
         
-        button {
-            padding: 15px 40px;
-            font-size: 20px;
+        #start-container img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px; 
+            margin-bottom: 20px;
+        }
+
+        #start-container h2 {
+            margin: 0 0 10px 0;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        #start-container p {
+            margin: 0 0 25px 0;
+            font-size: 15px;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        button.main-btn {
+            padding: 10px 45px;
+            font-size: 16px;
+            font-weight: bold;
             cursor: pointer;
-            background-color: rgba(255, 255, 255, 0.15); 
+            background-color: #3b82f6; 
             color: white;
-            border: 2px solid white;
-            border-radius: 50px; 
-            backdrop-filter: blur(5px);
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.2); 
-            animation: pulseBtn 2s infinite;
+            border: 2px solid #93c5fd; 
+            border-radius: 6px; 
+            transition: background-color 0.3s ease, transform 0.2s;
         }
 
-        @keyframes pulseBtn {
-            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6); }
-            70% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        button.main-btn:hover {
+            background-color: #2563eb;
+            transform: scale(1.05); 
         }
 
-        button:hover {
-            background-color: white;
-            color: #1976D2; 
-            transform: translateY(-3px);
-            animation: none; 
-        }
-
-        /* Định dạng cho khu vực Trình chiếu */
+        /* ------------------------------------------- */
+        /* GIAO DIỆN TRÌNH CHIẾU MỚI */
+        /* ------------------------------------------- */
         #slideshow-container {
             display: none; 
+            position: absolute;
+            width: 90%;
+            height: 100%; 
             opacity: 0; 
             transition: opacity 1s ease-in-out; 
-            position: relative;
-            width: 90%;
-            height: 400px; 
         }
 
-        .slide {
+        .slide-group {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
             width: 100%;
-            text-align: center;
-            font-size: 35px; 
-            font-weight: 700;
-            line-height: 1.5;
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            justify-content: center;
             opacity: 0; 
-            transition: opacity 0.5s ease-in-out; 
+            transition: opacity 0.8s ease-in-out; 
             pointer-events: none;
-            text-shadow: 0px 0px 10px rgba(255, 255, 255, 0.8), 0px 4px 5px rgba(0,0,0,0.3);
         }
 
-        .slide.active {
+        .slide-group.active {
             opacity: 1; 
+            pointer-events: auto;
         }
-        
-        /* ĐỊNH DẠNG MỚI ĐỂ XẾP 2 ẢNH NGANG NHAU */
+
+        .line {
+            text-align: center;
+            font-size: 32px; 
+            font-weight: 700;
+            line-height: 1.5;
+            text-shadow: 0px 0px 10px rgba(255, 255, 255, 0.8), 0px 4px 5px rgba(0,0,0,0.3);
+            
+            opacity: 0; 
+            transform: translateY(25px); 
+            max-height: 0; 
+            margin: 0;
+            overflow: hidden;
+            
+            transition: opacity 0.8s ease, transform 0.8s ease, max-height 0.8s ease, margin 0.8s ease; 
+        }
+
+        .line.show {
+            opacity: 1; 
+            transform: translateY(0); 
+            max-height: 500px; 
+            margin: 8px 0; 
+        }
+
+        .line.highlight {
+            color: #ff3bc4; 
+            font-size: 40px; 
+            text-shadow: 0px 0px 20px rgba(255, 59, 206, 0.9), 0px 4px 8px rgba(0,0,0,0.6);
+        }
+
         .image-wrapper {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 20px; /* Khoảng cách giữa 2 bức ảnh */
-            margin-bottom: 15px;
+            gap: 20px; 
             width: 100%;
         }
 
-        .slide img {
-            max-width: 45%; /* Thu nhỏ lại một chút để vừa 2 ảnh trên màn hình điện thoại */
+        .image-wrapper img {
+            max-width: 45%; 
             max-height: 250px; 
             border-radius: 12px;
             box-shadow: 0 10px 20px rgba(0,0,0,0.4); 
-            object-fit: cover; /* Cắt cúp cho ảnh vuông vắn không bị méo */
+            object-fit: cover; 
         }
+
+        /* ------------------------------------------- */
+        /* GIAO DIỆN Ô NHỎ "XEM LẠI" Ở DƯỚI CÙNG       */
+        /* ------------------------------------------- */
+        #replay-btn {
+            position: fixed; 
+            bottom: 8%; 
+            left: 50%;
+            transform: translateX(-50%); 
+            background-color: rgba(255, 255, 255, 0.1); 
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 25px;
+            border-radius: 15px; 
+            font-size: 15px;
+            text-align: center;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease, background-color 0.3s;
+            z-index: 100;
+        }
+
+        #replay-btn:hover {
+            background-color: rgba(255, 255, 255, 0.25); 
+        }
+
+        #replay-btn.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
     </style>
 </head>
 <body>
 
+    <!-- THẺ MỞ ĐẦU -->
     <div id="start-container">
-        <button id="start-btn">
-            <span style="font-size: 32px; font-weight: bold;">Gửi Hà My</span><br>
-            <span style="font-size: 14px; font-weight: normal; opacity: 0.8;">(nhấn vào đây nha)</span>
-        </button>
+        <img src="image/IMG_5253.JPG" alt="Ảnh mở đầu">
+        <h2>Chào cậu!</h2>
+        <p>Tớ có điều này muốn gửi cậu xem nèeee :3333</p>
+        <button id="start-btn" class="main-btn">Nhấn vào đây nè</button>
     </div>
 
+    <!-- KHU VỰC TRÌNH CHIẾU -->
     <div id="slideshow-container">
-        <div class="slide active">Tớ chúc cậu</div>
-        <div class="slide">Mau chóng khỏe mạnh</div>
-        <div class="slide">Và luôn vui vẻ nhé!!!</div>
-        <div class="slide">Cậu hãy nhớ:</div>
-        <div class="slide">Giữ gìn sức khỏe</div>
-        <div class="slide">Uống thuốc đầy đủ</div>
-        <div class="slide">Và luôn cười thật tươi nheee!!</div>
         
-        <!-- ĐÃ CHỈNH SỬA PHẦN NÀY ĐỂ THÊM ẢNH SỐ 2 -->
-        <div class="slide">
-            <div class="image-wrapper">
-                <!-- Hình bên trái (Hình chú chó hiện tại của bạn) -->
-                <img src="image/1786697421433_2063852498329119163_7844344274539880899_a99a5abe779f824e9e14e0d9df891ed6.jpg" alt="có ảnh dễ thương">
-                
-                <!-- Hình bên phải (Bạn thay đường link ảnh thứ 2 vào đây nhé) -->
-                <img src="image/IMG_20260726_194253_728.jpg" alt="Đợi 1 tí nhé">
+        <!-- NHÓM 1 -->
+        <div class="slide-group">
+            <div class="line">Tớ chúc cậu</div>
+            <div class="line">Mau chóng khỏe mạnh</div>
+            <div class="line">Và luôn vui vẻ nhé!!!</div>
+        </div>
+        
+        <!-- NHÓM 2 -->
+        <div class="slide-group">
+            <div class="line">À và cậu hãy nhớ:</div>
+            <div class="line">Giữ gìn sức khỏe</div>
+            <div class="line">Với uống thuốc đầy đủ</div>
+        </div>
+
+        <!-- NHÓM 3 -->
+        <div class="slide-group">
+            <div class="line highlight">Và luôn cười thật tươi nheee!!</div>
+        </div>
+
+        <!-- NHÓM 4 -->
+        <div class="slide-group">
+            <div class="line">
+                <div class="image-wrapper">
+                    <img src="image/1786697421433_2063852498329119163_7844344274539880899_a99a5abe779f824e9e14e0d9df891ed6.jpg" alt="Ảnh 1">
+                    <img src="image/IMG_20260726_194253_728.jpg" alt="Ảnh 2">
+                </div>
             </div>
-            
-            <span style="font-size: 24px;">Mau khỏe r làm nhiều việc mình thích nhe! ❤️</span>
+            <div class="line" style="font-size: 24px; font-weight: 500;">Mau khỏe r làm nhiều việc mình thích nhe! ❤️</div>
+            <div class="line" style="font-size: 24px; font-weight: 500;">Tớ cũng có nhiều sai sót nên mong c bỏ qua!! ❤️</div>
+            <div class="line" style="font-size: 24px; font-weight: 500;">Tớ mong có thể được gặp và đi chơi với c</div>
         </div>
     </div>
 
+    <!-- Ô XEM LẠI SẼ NẰM Ở ĐÂY -->
+    <div id="replay-btn">
+        cậu có thể xem lại lần nữa nè<br>
+        <span style="font-size: 13px; font-weight: normal; opacity: 0.8;">(nhấn vào đây)</span>
+    </div>
+
+    <!-- KỊCH BẢN JAVASCRIPT -->
     <script>
         const startBtn = document.getElementById('start-btn');
         const startContainer = document.getElementById('start-container');
         const slideshowContainer = document.getElementById('slideshow-container');
-        const slides = document.querySelectorAll('.slide');
+        const slideGroups = document.querySelectorAll('.slide-group');
+        const replayBtn = document.getElementById('replay-btn');
         
-        let currentSlideIndex = 0;
-        const slideDuration = 2500; 
-
-        // DANH SÁCH 4 GÓC: Dưới Trái, Trên Trái, Trên Phải, Dưới Phải
+        // --- 1. Kịch bản di chuyển góc sáng ---
         const bgPositions = ['100% 0%', '100% 100%', '0% 100%', '0% 0%'];
         let bgIndex = 0; 
+        setInterval(() => {
+            document.body.style.backgroundPosition = bgPositions[bgIndex];
+            bgIndex = (bgIndex + 1) % bgPositions.length; 
+        }, 2500);
 
-        startBtn.addEventListener('click', () => {
-            startContainer.style.opacity = '0';
+        // Hàm ngưng đọng thời gian 
+        const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        // --- 2. HÀM CHẠY TRÌNH CHIẾU CHÍNH ---
+        async function playSlideshow() {
+            // CẢNH 1
+            slideGroups[0].classList.add('active'); 
+            const lines1 = slideGroups[0].querySelectorAll('.line');
+            lines1[0].classList.add('show'); await wait(1500); 
+            lines1[1].classList.add('show'); await wait(1500); 
+            lines1[2].classList.add('show'); await wait(3500); 
             
-            setTimeout(() => {
-                startContainer.style.display = 'none';
-                slideshowContainer.style.display = 'block';
+            slideGroups[0].classList.remove('active'); 
+            await wait(800); 
 
-                setTimeout(() => {
-                    slideshowContainer.style.opacity = '1';
-                }, 50); 
+            // CẢNH 2
+            slideGroups[1].classList.add('active');
+            const lines2 = slideGroups[1].querySelectorAll('.line');
+            lines2[0].classList.add('show'); await wait(1500);
+            lines2[1].classList.add('show'); await wait(1500);
+            lines2[2].classList.add('show'); await wait(3500);
+            
+            slideGroups[1].classList.remove('active');
+            await wait(800);
 
-                const slideInterval = setInterval(() => {
-                    slides[currentSlideIndex].classList.remove('active');
-                    currentSlideIndex++;
+            // CẢNH 3
+            slideGroups[2].classList.add('active');
+            const lines3 = slideGroups[2].querySelectorAll('.line');
+            lines3[0].classList.add('show'); await wait(4000); 
+            
+            slideGroups[2].classList.remove('active');
+            await wait(800);
 
-                    document.body.style.backgroundPosition = bgPositions[bgIndex];
-                    bgIndex = (bgIndex + 1) % bgPositions.length; 
+            // CẢNH 4
+            slideGroups[3].classList.add('active');
+            const lines4 = slideGroups[3].querySelectorAll('.line');
+            lines4[0].classList.add('show'); await wait(1000); 
+            lines4[1].classList.add('show'); await wait(1500); 
+            lines4[2].classList.add('show'); await wait(1500); 
+            lines4[3].classList.add('show');                   
 
-                    if (currentSlideIndex < slides.length) {
-                        slides[currentSlideIndex].classList.add('active');
-                    } else {
-                        clearInterval(slideInterval);
-                        slides[slides.length - 1].classList.add('active');
-                    }
-                }, slideDuration);
+            // Chờ 10 giây thì hiện ô xem lại
+            await wait(10000); 
+            replayBtn.classList.add('show'); 
+        }
 
-            }, 500); 
+        // --- 3. SỰ KIỆN KHI BẤM NÚT BẮT ĐẦU ---
+        startBtn.addEventListener('click', async () => {
+            // Giấu thẻ mở đầu
+            startContainer.style.opacity = '0';
+            startContainer.style.transform = 'scale(0.8)';
+            await wait(800);
+            startContainer.style.display = 'none';
+            
+            // Bật sân khấu và Bấm máy!
+            slideshowContainer.style.display = 'block';
+            await wait(100); 
+            slideshowContainer.style.opacity = '1';
+
+            playSlideshow();
         });
+
+
+        // --- 4. SỰ KIỆN KHI BẤM VÀO Ô "XEM LẠI" ---
+        replayBtn.addEventListener('click', async () => {
+            // 1. Ẩn nút xem lại đi
+            replayBtn.classList.remove('show');
+            
+            // 2. Dọn dẹp rạp chiếu: xóa trạng thái hiển thị của tất cả các chữ và nhóm
+            const allLines = document.querySelectorAll('.line');
+            allLines.forEach(line => line.classList.remove('show'));
+            
+            const allGroups = document.querySelectorAll('.slide-group');
+            allGroups.forEach(group => group.classList.remove('active'));
+            
+            // 3. Làm mờ toàn bộ rạp chiếu và giấu nó đi
+            await wait(800); 
+            slideshowContainer.style.opacity = '0';
+            await wait(800);
+            slideshowContainer.style.display = 'none';
+
+            // 4. MANG THẺ MỞ ĐẦU (Chào cậu!) TRỞ LẠI
+            startContainer.style.display = 'block';
+            await wait(50); // Nghỉ một nhịp nhỏ để trình duyệt cập nhật
+            startContainer.style.opacity = '1';
+            startContainer.style.transform = 'scale(1)';
+            
+            // Xong! Lúc này hệ thống sẽ tự động chờ người dùng bấm "Nhấn vào đây nè" một lần nữa.
+        });
+
     </script>
 
 </body>
